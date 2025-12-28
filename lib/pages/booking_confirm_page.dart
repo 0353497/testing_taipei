@@ -155,6 +155,7 @@ class _BookingConfirmPageState extends State<BookingConfirmPage> {
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
+        duration: Duration(seconds: 1),
         content: Text('Booking saved successfully!'),
         backgroundColor: Colors.green,
       ),

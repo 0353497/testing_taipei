@@ -172,10 +172,14 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
             ),
             ElevatedButton(
               onPressed: () {
+                final allBookings = List.from(widget.bookings);
+                final newBooking = Map.from(widget.bookings.first);
+                newBooking["checkIn"] = DateTime(2025, 12, 15).toString();
+                allBookings[0] = newBooking;
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => MyBookingCalPage(bookings: widget.bookings),
+                    builder: (_) => MyBookingCalPage(bookings: allBookings),
                   ),
                 );
               },

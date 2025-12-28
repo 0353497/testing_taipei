@@ -283,11 +283,10 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-
-      await nextStep(
-        """ Enter check-in date & Enter check-out date & Enter the number of adults & Enter the number of children""",
-      );
     }
+    await nextStep(
+      """Enter check-in date & Enter check-out date & Enter the number of adults & Enter the number of children""",
+    );
 
     await tester.scrollUntilVisible(
       find.textContaining('For business with a meeting room'),
@@ -345,7 +344,11 @@ void main() {
     await tester.pumpAndSettle();
     await nextStep('Click the "Attach Money" icon');
 
-    await tester.pump(const Duration(seconds: 10));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("My Booking CAL"));
+    await tester.pumpAndSettle();
+
+    await tester.pumpAndSettle();
     await tester.tap(find.text("My Booking CAL"));
     await tester.pumpAndSettle();
     await nextStep('Click the "My Booking CAL" button');
@@ -377,8 +380,6 @@ void main() {
     await tester.pumpAndSettle();
     await nextStep('Go back My Booking CAL');
 
-    await tester.tap(find.byIcon(Icons.person));
-    await tester.pumpAndSettle();
     await tester.tap(find.text("My Booking CAL"));
     await tester.pumpAndSettle();
     await nextStep('Display My Booking CAL');
