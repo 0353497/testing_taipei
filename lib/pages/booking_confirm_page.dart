@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import 'package:testing_taipei/main.dart';
 import 'package:testing_taipei/pages/my_bookings_page.dart';
 
 class BookingConfirmPage extends StatefulWidget {
@@ -115,14 +114,17 @@ class _BookingConfirmPageState extends State<BookingConfirmPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        key: Key('booking_confirmation_dialog'),
         title: Text('Confirm Booking'),
         content: Text('Are you going to book this room?'),
         actions: [
           TextButton(
+            key: Key('dialog_no_button'),
             onPressed: () => Navigator.of(context).pop(),
             child: Text('No'),
           ),
           TextButton(
+            key: Key('dialog_yes_button'),
             onPressed: () {
               Navigator.of(context).pop();
               _saveBookingAndNavigate();

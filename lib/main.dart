@@ -12,9 +12,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: const HomePage(),
-    );
+    return MaterialApp(home: const HomePage());
   }
 }
 
@@ -218,9 +216,7 @@ class _HomePageState extends State<HomePage> {
                           ),
                           title: Text(
                             hotel["hotel_name"].toString(),
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
+                            style: const TextStyle(fontWeight: FontWeight.bold),
                           ),
                           subtitle: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -290,6 +286,7 @@ class _HomePageState extends State<HomePage> {
         _applyFilters();
       },
       child: Icon(
+        key: ValueKey(starIndex),
         _getStarIcon(starIndex),
         size: 32,
         color: _getStarColor(starIndex),

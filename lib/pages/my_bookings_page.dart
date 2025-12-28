@@ -11,6 +11,58 @@ class MyBookingsPage extends StatefulWidget {
 }
 
 class _MyBookingsPageState extends State<MyBookingsPage> {
+  DateTime? _selectedMonth;
+  bool _sortByPriceAscending = true;
+
+  List<dynamic> get _filteredAndSortedBookings {
+    List<dynamic> result = List.from(widget.bookings);
+
+    if (_selectedMonth != null) {
+      result = result.where((booking) {
+        if (booking["checkIn"] == null) return false;
+        try {
+          DateTime checkInDate = DateTime.parse(booking["checkIn"]);
+          return checkInDate.year == _selectedMonth!.year &&
+              checkInDate.month == _selectedMonth!.month;
+        } catch (e) {
+          return false;
+        }
+      }).toList();
+    }
+
+    result.sort((a, b) {
+      double priceA = double.tryParse(a["totalPrice"]?.toString() ?? "0") ?? 0;
+      double priceB = double.tryParse(b["totalPrice"]?.toString() ?? "0") ?? 0;
+      return _sortByPriceAscending
+          ? priceA.compareTo(priceB)
+          : priceB.compareTo(priceA);
+    });
+
+    return result;
+  }
+
+  Future<void> _selectMonth() async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedMonth ?? DateTime.now(),
+      firstDate: DateTime(2020),
+      lastDate: DateTime(2030),
+      helpText: 'Select Month',
+    );
+
+    if (picked != null) {
+      setState(() {
+        _selectedMonth = DateTime(picked.year, picked.month);
+      });
+    }
+  }
+
+  void _togglePriceSort() {
+    setState(() {
+      _sortByPriceAscending = !_sortByPriceAscending;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -25,25 +77,57 @@ class _MyBookingsPageState extends State<MyBookingsPage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("List of my bookings"),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text("List of my bookings"),
+                      if (_selectedMonth != null)
+                        Row(
+                          children: [
+                            Text(
+                              "Filtered: ${DateFormat('MMM yyyy').format(_selectedMonth!)}",
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.blue,
+                              ),
+                            ),
+                            IconButton(
+                              icon: Icon(Icons.clear, size: 16),
+                              onPressed: () {
+                                setState(() {
+                                  _selectedMonth = null;
+                                });
+                              },
+                              padding: EdgeInsets.zero,
+                              constraints: BoxConstraints(),
+                            ),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
                 Row(
                   children: [
                     IconButton(
-                      onPressed: () {
-                        //filter date
-                      },
+                      onPressed: _selectMonth,
                       icon: Icon(Icons.calendar_month),
+                      tooltip: 'Filter by month',
                     ),
-                    IconButton(onPressed: () {}, icon: Icon(Icons.money)),
+                    IconButton(
+                      onPressed: _togglePriceSort,
+                      icon: Icon(Icons.attach_money),
+                      tooltip: 'Sort by price',
+                    ),
                   ],
                 ),
               ],
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: widget.bookings.length,
+                itemCount: _filteredAndSortedBookings.length,
                 itemBuilder: (context, index) {
-                  final booking = widget.bookings[index];
+                  final booking = _filteredAndSortedBookings[index];
                   return Card(
                     child: Padding(
                       padding: const EdgeInsets.all(8.0),
