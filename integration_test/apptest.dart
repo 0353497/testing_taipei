@@ -193,7 +193,7 @@ void main() {
     await tester.pumpAndSettle();
 
     await nextStep(
-      " Select a Rating of 4.5 stars and a Dist of 6.9, then press the search key on the keyboard.",
+      "Select a Rating of 4.5 stars and a Dist of 6.9, then press the search key on the keyboard.",
     );
 
     await tester.scrollUntilVisible(
